@@ -72,7 +72,7 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
     };
   }
 
-  function renderStage(): void {
+  function renderStage(focusAfterAdd?: 'candidate' | 'ruling'): void {
     const stage = STAGES[current];
     stageBox.replaceChildren();
 
@@ -141,11 +141,11 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
     for (const id of bagIds) {
       const cert = pki.byId(id);
       const inPath = path.includes(id);
-      const addBtn = el(
+      const addBtn: HTMLButtonElement = el(
         'button',
         {
           type: 'button',
-          onclick: () => void addToPath(id),
+          onclick: () => void addToPath(id, addBtn),
         },
         ['Add to path'],
       );
@@ -170,8 +170,9 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
     const acceptBtn = el('button', { type: 'button', class: 'primary' }, ['ACCEPT this chain']);
     const rejectBtn = el('button', { type: 'button' }, ['REJECT']);
     const gradeBox = el('div', { role: 'status', 'aria-live': 'polite' });
+    const rulingHeading = el('h3', { tabindex: '-1' }, ['Your ruling']);
     stageBox.append(
-      el('h3', {}, ['Your ruling']),
+      rulingHeading,
       el('details', { class: 'scope-note' }, [
         el('summary', { text: 'Need a nudge? (hint — does not name the check)' }),
         el('p', {}, [stage.hint]),
@@ -179,6 +180,11 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
       el('div', { class: 'controls' }, [acceptBtn, rejectBtn, culpritSelect]),
       gradeBox,
     );
+    if (focusAfterAdd === 'candidate') {
+      (bagList.querySelector<HTMLButtonElement>('button:enabled') ?? rulingHeading).focus();
+    } else if (focusAfterAdd === 'ruling') {
+      rulingHeading.focus();
+    }
 
     acceptBtn.addEventListener('click', () => void grade('ACCEPT', null));
     rejectBtn.addEventListener('click', () => {
@@ -186,7 +192,7 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
       void grade('REJECT', culprit);
     });
 
-    async function addToPath(id: string): Promise<void> {
+    async function addToPath(id: string, trigger: HTMLButtonElement): Promise<void> {
       const top = pki.byId(path[path.length - 1]);
       const cand = pki.byId(id);
       // Real ECDSA, immediately — the crypto fact is free; the judgment isn't.
@@ -194,6 +200,9 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
       const sigOk =
         namesChain &&
         (await top.cert.verify({ publicKey: cand.cert.publicKey, signatureOnly: true }));
+      // Navigation or another path change may have retired this control.
+      if (!trigger.isConnected) return;
+      const restoreFocus = document.activeElement === trigger;
       path.push(id);
       linkFacts.push(
         !namesChain
@@ -202,7 +211,7 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
             ? `Fact: signature of the certificate below verifies under "${cand.nickname}" (real ECDSA ✓).`
             : `Fact: signature does NOT verify under "${cand.nickname}" (real ECDSA ✗).`,
       );
-      renderStage();
+      renderStage(restoreFocus ? (stage.trustIds.includes(id) ? 'ruling' : 'candidate') : undefined);
     }
 
     async function grade(learnerVerdict: 'ACCEPT' | 'REJECT', culprit: CheckId | null): Promise<void> {

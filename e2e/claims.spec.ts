@@ -53,6 +53,19 @@ async function buildFullPath(page: Page): Promise<void> {
 
 const gradeBox = (page: Page) => page.locator('#puzzle [role="status"]').last();
 
+test('keyboard focus follows the path from the first candidate to the ruling', async ({ page }) => {
+  await boot(page);
+  const bag = page.getByRole('list', { name: 'Certificates on offer' });
+  const add = bag.getByRole('button', { name: 'Add to path' });
+  await expect(add).toHaveCount(2);
+  await add.first().press('Enter');
+  await expect(add.last()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Your ruling' })).toBeFocused();
+  await page.getByRole('button', { name: 'ACCEPT this chain' }).press('Enter');
+  await expect(gradeBox(page).locator('.chip-accept')).toBeVisible();
+});
+
 /** The inspector's certificate heading (the nav's group headings are h3 too). */
 const certHeading = (page: Page) => page.locator('#inspector .inspector-cols > div h3').first();
 
