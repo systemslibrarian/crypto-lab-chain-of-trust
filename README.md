@@ -3,6 +3,34 @@
 A real X.509 hierarchy the learner must validate by hand, showing that **finding a chain and
 validating a chain are two different problems — and only one of them is about signatures**.
 
+## Curve status · Dec 2026
+
+Reviewed **12 December 2026**. These entries record policy and advisory status. They do not disclose an attack.
+
+### OFFICIAL ACTION
+
+- **NSA · 2 December:** National Security Systems must accelerate their move to post-quantum cryptography. The advisory's inventory step flags elliptic curves other than **P-384 and P-521** for ECDH or ECDSA, and separately flags EdDSA and pairing-based cryptography. Those two exceptions apply to that inventory wording; they are not post-quantum protection. **RSA-3072 or P-384** are named as interim classical roots. [NSA press release][nsa] · [advisory, §§1–3][nsa-pdf]
+- **Chrome · 3 December, clarified 11 December:** From **15 March 2027**, Chrome intends to reject chains to a **Chrome Root Store** root if **any CA key**, including an intermediate, uses **ECDSA P-256 (secp256r1)**. Affected sites will show a full-page certificate warning. Replacement chains must have no P-256 CA key; CNSA 1.0 compliance is preferred. **Leaf P-256 keys are encouraged to migrate but are not blocked by this rule. Locally trusted private PKIs are excluded.** Chrome recommends hybrid **X25519MLKEM768** and plans Merkle Tree Certificate support in early 2027. It identifies no specific finding behind this policy. [Chrome announcement][chrome] · [Root Program scope][chrome-scope]
+- **Ethereum Foundation · 6 December:** “BN254 should now be treated as insecure, including against classical, non-quantum attackers.” The warning publishes no attack, cost, or security level. It states that Ethereum L1 and ordinary wallets are unaffected. [EF warning][ef]
+
+### REPORTED
+
+The **New York Times** reported on 7 December that an unnamed source described a weakness in a weaker form of elliptic-curve cryptography. The curve was not named. Neither AI lab has confirmed that detail. [Original report][nyt] · [NYT reporting republished by the Inquirer, 8 December][nyt-copy]
+
+### NOT NAMED
+
+**Anthropic and OpenAI's 5 December joint statement** says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. **secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.** “Not named” is not a security guarantee. [Joint statement][joint]
+
+[nsa]: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+[nsa-pdf]: https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+[nsa-copy]: https://omb.report/downloads/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-national-security-systems-national-security-agency-central-security-service-press-relea/pdf
+[chrome]: https://blog.google/security/keeping-https-connections-safe-in-chrome/
+[chrome-scope]: https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o
+[ef]: https://blog.ethereum.org/2026/12/06/bn254-security-warning
+[nyt]: https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
+[nyt-copy]: https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html
+[joint]: https://www.anthropic.com/news/joint-statement-cryptography
+
 ## What It Is
 
 An interactive, browser-only demo of **X.509 certification path building and path validation**
@@ -28,10 +56,19 @@ Imported chains therefore receive `UNKNOWN`, rather than `ACCEPT`, when every ev
 passes but revocation was not evaluated.
 **Not production crypto — a teaching demo.**
 
-**Standards reviewed 15 November 2026:** ECDSA is cited to
+**Standards reviewed 12 December 2026:** ECDSA is cited to
 [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final) (February 2023, §6), which superseded
 FIPS 186-4 — [withdrawn 3 February 2024](https://csrc.nist.gov/pubs/fips/186-4/final); the P-256
 domain parameters now live in [SP 800-186 §3.2.1.3](https://csrc.nist.gov/pubs/sp/800/186/final).
+
+## Chrome's announced CA-key change
+
+**OFFICIAL ACTION:** Chrome intends to reject public chains containing a P-256 CA key from
+**15 March 2027**. The in-page panel distinguishes CA keys from website leaf keys, marks the
+sample chain's roots and intermediate CAs, and explains replacement with non-P-256 CA keys.
+The demo's roots are local teaching fixtures, not Chrome Root Store roots. Its existing
+validator and certificate generator do not implement the announced browser policy.
+See the [Chrome Root Program details](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o).
 
 ## Exhibits
 
@@ -136,6 +173,17 @@ persisted.
   decentralized alternative to hierarchical trust.
 - [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — the
   signature primitive itself, and how it fails.
+
+## Further reading
+
+- [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md)
+  — the shared dated notice and its primary sources.
+- [Keeping HTTPS Connections Safe in Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
+  — announced CA-key change, including the 11 December private-PKI clarification.
+- [Chrome Root Program's CA-key policy details](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o)
+  — intermediate and cross-certificate scope, leaf keys, and replacement chains.
+- [RFC 5280 §6](https://www.rfc-editor.org/rfc/rfc5280.html#section-6)
+  — certification path validation.
 
 ## Build & Verify
 

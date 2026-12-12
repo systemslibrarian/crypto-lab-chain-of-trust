@@ -24,6 +24,11 @@ export function renderMechanism(root: HTMLElement, pki: LabPki): void {
     const n = el('div', { class: 'node', 'data-node': id }, [
       el('div', { class: 'node-name', text: name }),
       el('div', { class: 'node-sub', text: sub }),
+      el('div', { class: 'node-policy' }, [
+        id === 'leaf-www'
+          ? 'P-256 leaf: does not trigger the CA-key rule'
+          : 'P-256 CA: would trigger the public-chain rule',
+      ]),
     ]);
     nodes[id] = n;
     return n;
@@ -53,6 +58,13 @@ export function renderMechanism(root: HTMLElement, pki: LabPki): void {
     [wrap],
   );
   root.append(scroller);
+  root.append(
+    el('p', { class: 'lede' }, [
+      'Chrome policy illustration: all marked CA keys would need replacement in an equivalent ' +
+        'chain to a Chrome Root Store root. These generated roots are local teaching fixtures. ' +
+        'The builder and validator below do not apply the announced Chrome rule.',
+    ]),
+  );
 
   const EDGES: [string, string, string][] = [
     ['leaf-www', 'issuing-a', 'edge-la'],

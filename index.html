@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Interactive X.509 certification path building and RFC 5280 validation demo with real ECDSA P-256 signatures, cross-signed intermediates, nameConstraints, and a validator puzzle."
+      content="Explore X.509 path building and validation with an educational P-256 hierarchy, plus Chrome's March 2027 CA-key policy and the CA-versus-leaf distinction."
     />
     <title>Chain of Trust — crypto-lab</title>
     <link
@@ -156,18 +156,35 @@
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
-            Every TLS connection stands on this checklist — and its famous failures (CA:FALSE
-            accepted, expired cross-signs, builders that never backtrack) were bugs in constraint
-            checking, not broken math. Knowing why a valid signature can still mean REJECT is
-            knowing how the web's PKI actually holds.
+            A valid signature is only one part of certificate trust. Authority, names, dates,
+            and browser policy matter too. Chrome's announced P-256 CA-key change shows why
+            the key used by a certificate authority and the key used by a website need
+            separate checks.
           </p>
         </aside>
       </header>
 
       <main>
 
+      <!-- Shared wording: crypto-lab/docs/curve-status-2026-12.md -->
+<section class="card curve-status-notice" id="curve-status-2026-12" aria-labelledby="curve-status-title">
+<h2 id="curve-status-title">Curve status · Dec 2026</h2>
+<button type="button" id="dismiss-curve-status">Dismiss curve status notice</button>
+<p>Reviewed <strong>12 December 2026</strong>. These entries record policy and advisory status. They do not disclose an attack.</p>
+<h3>OFFICIAL ACTION</h3>
+<ul>
+<li><strong>NSA · 2 December:</strong> National Security Systems must accelerate their move to post-quantum cryptography. The advisory's inventory step flags elliptic curves other than <strong>P-384 and P-521</strong> for ECDH or ECDSA, and separately flags EdDSA and pairing-based cryptography. Those two exceptions apply to that inventory wording; they are not post-quantum protection. <strong>RSA-3072 or P-384</strong> are named as interim classical roots. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release</a> · <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">advisory, §§1–3</a></li>
+<li><strong>Chrome · 3 December, clarified 11 December:</strong> From <strong>15 March 2027</strong>, Chrome intends to reject chains to a <strong>Chrome Root Store</strong> root if <strong>any CA key</strong>, including an intermediate, uses <strong>ECDSA P-256 (secp256r1)</strong>. Affected sites will show a full-page certificate warning. Replacement chains must have no P-256 CA key; CNSA 1.0 compliance is preferred. <strong>Leaf P-256 keys are encouraged to migrate but are not blocked by this rule. Locally trusted private PKIs are excluded.</strong> Chrome recommends hybrid <strong>X25519MLKEM768</strong> and plans Merkle Tree Certificate support in early 2027. It identifies no specific finding behind this policy. <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome announcement</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Root Program scope</a></li>
+<li><strong>Ethereum Foundation · 6 December:</strong> “BN254 should now be treated as insecure, including against classical, non-quantum attackers.” The warning publishes no attack, cost, or security level. It states that Ethereum L1 and ordinary wallets are unaffected. <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">EF warning</a></li>
+</ul>
+<h3>REPORTED</h3>
+<p>The <strong>New York Times</strong> reported on 7 December that an unnamed source described a weakness in a weaker form of elliptic-curve cryptography. The curve was not named. Neither AI lab has confirmed that detail. <a href="https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html">Original report</a> · <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html">NYT reporting republished by the Inquirer, 8 December</a></p>
+<h3>NOT NAMED</h3>
+<p><strong>Anthropic and OpenAI's 5 December joint statement</strong> says tests of unreleased models found weaknesses in some internet cryptography. It names no affected curve or algorithm. <strong>secp256k1 and BLS12-381 are not named as affected curves in that statement or the EF warning.</strong> “Not named” is not a security guarantee. <a href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement</a></p>
+</section>
+
       <section class="card intro" aria-labelledby="intro-h">
-        <h2 id="intro-h">What is this?</h2>
+        <h2 id="intro-h" tabindex="-1">What is this?</h2>
         <p>
           When your browser connects to a website, the site presents a <strong>certificate</strong> —
           a signed statement that a public key belongs to a name — plus a few more certificates
@@ -201,8 +218,53 @@
               hardening. Keys live in memory for this session only.
               <em>Not production crypto — a teaching demo.</em>
             </li>
+            <li>
+              <strong>Browser policy:</strong> these are local teaching roots, not roots in the
+              Chrome Root Store. The lab's ACCEPT verdict is its RFC 5280 teaching result;
+              it does not claim that Chrome trusts the chain or implement Chrome's announced
+              CA-key rule.
+            </li>
           </ul>
         </details>
+      </section>
+
+      <section class="card" id="chrome-p256" aria-labelledby="chrome-p256-h">
+        <h2 id="chrome-p256-h">Chrome's P-256 CA-key change</h2>
+        <p><strong>OFFICIAL ACTION</strong> · Standards and policy reviewed
+          <time datetime="2026-12-12">12 December 2026</time>.</p>
+        <p>
+          From <strong>15 March 2027</strong>, Chrome intends to reject chains to a Chrome Root Store
+          root if <strong>any CA key</strong> uses ECDSA P-256. That includes roots, intermediates,
+          and cross-certificates. Affected sites get a full-page certificate error.
+          Locally trusted private PKIs are outside this change.
+        </p>
+        <p>
+          <strong>CA key versus leaf key:</strong> a CA signs certificates for other keys.
+          A leaf key belongs to the website. A P-256 leaf alone does not trigger this rule,
+          although Chrome encourages its replacement. Forging an unconstrained trusted CA's
+          signature could create a trusted certificate for any site. This explains the priority
+          given to CA keys; other validation requirements still apply.
+        </p>
+        <h3>Reading this lab's sample chain</h3>
+        <p>
+          The diagram marks <strong>Root X, Root Y, and both Issuing CA cross-certificates</strong>
+          as P-256 CAs. In an equivalent public chain, each would trigger the rule.
+          The <strong>www.example.test leaf</strong> would not trigger it by itself.
+          These generated teaching roots are local, so this is a policy illustration.
+        </p>
+        <p>
+          <strong>Replacement:</strong> website leaf → non-P-256 issuing CA → non-P-256 root.
+          Chrome recommends P-384 or RSA with at least 3072 bits for the CAs as interim choices;
+          every CA in the replacement chain must meet the rule.
+        </p>
+        <p>
+          Chrome identifies Merkle Tree Certificates (MTCs) as its path to post-quantum
+          authentication and plans support in early 2027.
+        </p>
+        <p>
+          Sources: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome's announcement</a>
+          and <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program details</a>.
+        </p>
       </section>
 
       <p id="loading" role="status" aria-live="polite">
@@ -249,6 +311,16 @@
           </li>
           <li><strong>No ASN.1 parser-bug / fuzzing lab</strong> — parsing here is one trusted library, not the attack surface.</li>
           <li><strong>No certificate issuance / ACME flow</strong> — the lab starts after issuance has happened.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="further-reading" aria-labelledby="further-reading-h">
+        <h2 id="further-reading-h">Further reading</h2>
+        <ul>
+          <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — the shared dated notice and its primary sources.</li>
+          <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Keeping HTTPS Connections Safe in Chrome</a> — the announced CA-key change, with the private-PKI clarification.</li>
+          <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program's CA-key policy details</a> — intermediates, cross-certificates, and the CA-versus-leaf distinction.</li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc5280.html#section-6">RFC 5280 §6</a> — certification path validation.</li>
         </ul>
       </section>
 

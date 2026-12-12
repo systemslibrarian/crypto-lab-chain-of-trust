@@ -6,6 +6,13 @@ import { renderMechanism } from './ui/mechanism';
 import { renderPuzzle } from './ui/puzzle';
 import { renderTrust } from './ui/trust';
 
+// The dated notice is presentation only; dismissal lasts for this page view.
+const curveStatus = document.getElementById('curve-status-2026-12');
+document.getElementById('dismiss-curve-status')?.addEventListener('click', () => {
+  if (curveStatus) curveStatus.hidden = true;
+  document.getElementById('intro-h')?.focus();
+});
+
 async function boot(): Promise<void> {
   const loading = document.getElementById('loading')!;
   try {
