@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:40:55.792589+00:00",
+  "checkedUtc": "2026-12-21T23:17:07.414212+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -41,6 +41,29 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9525",
       "sourceSectionsConsulted": "6.2–6.3",
       "catalogIdentityStatus": "unresolved; no absence or ownership claim"
+    },
+    {
+      "doi": "10.17487/RFC4158",
+      "crossrefDoi": "10.17487/rfc4158",
+      "title": "Internet X.509 Public Key Infrastructure: Certification Path Building",
+      "authors": [
+        "M. Cooper",
+        "Y. Dzambasow",
+        "P. Hesse",
+        "S. Joseph",
+        "R. Nicholas"
+      ],
+      "year": 2005,
+      "publisher": "RFC Editor",
+      "citation": "M. Cooper, Y. Dzambasow, P. Hesse, S. Joseph, R. Nicholas. Internet X.509 Public Key Infrastructure: Certification Path Building. RFC 4158, RFC Editor, 2005.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc4158",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc4158.html",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4158",
+      "catalogId": null,
+      "checkedUtc": "2026-12-21T23:17:07.413909+00:00",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred.",
+      "editionNote": "Informational RFC, not an Internet Standard. Publication title, byline and edition checked against the RFC Editor text."
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant standards for existing implementation panels and deployment discussion. Preserve earlier citations, application behavior and rollout acceptance states."
 }

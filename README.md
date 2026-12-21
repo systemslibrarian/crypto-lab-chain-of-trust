@@ -228,6 +228,7 @@ milliseconds.
 
 - **Certificate path validation.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). The X.509 certificate and CRL profile used to distinguish path construction from validation.
 - **Service identity.** P. Saint-Andre, R. Salz. Service Identity in TLS. RFC 9525, 2023. [doi:10.17487/RFC9525](https://doi.org/10.17487/RFC9525). The service-name matching reference for the certificate identity checks.
+- **Certificate path building.** M. Cooper, Y. Dzambasow, P. Hesse, S. Joseph, R. Nicholas. Internet X.509 Public Key Infrastructure: Certification Path Building. RFC 4158, RFC Editor, 2005. [doi:10.17487/RFC4158](https://doi.org/10.17487/RFC4158). Informational guidance for the backtracking path builder and alternate-chain exhibit. Building a candidate path remains separate from validating it under RFC 5280.
 
 <!-- END GENERATED FURTHER READING -->
 

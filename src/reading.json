@@ -14,5 +14,13 @@
     "checkedUtc": "2026-12-21",
     "label": "Service identity",
     "note": "The service-name matching reference for the certificate identity checks."
+  },
+  {
+    "label": "Certificate path building",
+    "citation": "M. Cooper, Y. Dzambasow, P. Hesse, S. Joseph, R. Nicholas. Internet X.509 Public Key Infrastructure: Certification Path Building. RFC 4158, RFC Editor, 2005.",
+    "doi": "10.17487/RFC4158",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "note": "Informational guidance for the backtracking path builder and alternate-chain exhibit. Building a candidate path remains separate from validating it under RFC 5280."
   }
 ]
