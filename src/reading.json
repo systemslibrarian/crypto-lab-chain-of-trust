@@ -22,5 +22,29 @@
     "catalogId": null,
     "checkedUtc": "2026-12-21",
     "note": "Informational guidance for the backtracking path builder and alternate-chain exhibit. Building a candidate path remains separate from validating it under RFC 5280."
+  },
+  {
+    "label": "EdDSA in the digital signature standard",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-22",
+    "note": "Specifies ECDSA, used for the real certificate signatures checked here. A valid signature is one condition in certificate-path validation; RFC 5280 separately defines the certificate constraints and trust processing."
+  },
+  {
+    "label": "P-256 domain parameters",
+    "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+    "doi": "10.6028/NIST.SP.800-186",
+    "catalogId": "CL18993",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the P-256 domain parameters used by the lab’s ephemeral WebCrypto certificate keys. Parameter identity is distinct from path-building rules and from the dated browser-policy discussion."
+  },
+  {
+    "label": "SHA-256 function specification",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines SHA-256, the digest used by the lab’s ECDSA certificate signing and verification component. The certificate encoding, issuer authorization and path constraints remain separate requirements."
   }
 ]
