@@ -49,6 +49,9 @@ checklist of constraints that have nothing to do with cryptography — and the c
 the bugs live. Throughout the UI the cryptographic result and the security verdict are rendered as
 two separate indicators; `Signature: valid ✓ / Verdict: REJECT ✗` is the whole lab in one line.
 
+In the **Challenge**, students write their own path builder in Python and measure how often it
+finds a chain that this lab's validator accepts.
+
 Security model honesty: revocation statuses are **local fixtures** (no CRL/OCSP network fetch —
 deliberately, since the point is that revocation is an *input* to validation). This is a teaching
 subset of RFC 5280 §6 — no policy mapping, no IP/email name constraints, no ASN.1 hardening.
@@ -105,6 +108,8 @@ See the [Chrome Root Program details](https://groups.google.com/a/ccadb.org/g/pu
    fetched). Revocation for imported chains is reported honestly as NOT EVALUATED, never as a
    clean pass. A one-click example loads the lab's own chain as editable PEM — flip one base64
    character and watch the signature check fail.
+6. **Challenge** — write a Python program that receives a shuffled pile of 12 certificates and
+   returns the one chain from the leaf to the trusted root that the validator accepts.
 
 ## When to Use It
 
@@ -118,6 +123,60 @@ See the [Chrome Root Program details](https://groups.google.com/a/ccadb.org/g/pu
   validation, or as evidence that a particular client behaves a particular way. The validator here
   is a teaching subset; production validators handle policy constraints, name forms, and encodings
   this lab deliberately omits.
+
+## Challenge: Build the One Good Chain in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/#challenge) lets
+students write and run Python in the page. It has one exercise at beginner level: find the one chain
+through a cross-signed hierarchy that the validator accepts.
+
+- **What the program receives:** `oracle.info()` returns today's date, the host, the id of the leaf,
+  the id of the trusted root, and 12 certificates as plain fields: subject, issuer, key ids, dates,
+  CA flag and name constraint. The fields are read from real certificates, which are made for each
+  game with new keys, names, dates and a new order. The program may read them up to 8 times.
+- **What it must return:** a list of certificate ids, with the leaf first and the trusted root last.
+
+A game is won only when all of these are true:
+
+1. Every id belongs to a certificate in the pile, and no id comes twice.
+2. The list starts with the leaf.
+3. `validatePath` in `src/pki/validate.ts` answers `ACCEPT`: the list ends at the trusted root, each
+   certificate is signed by the next one, today is within the dates of every certificate, every CA has
+   the CA flag, and the host is inside every name constraint.
+
+Five certificates carry the name of the CA that signed the leaf. One is right. The other four are
+expired, lack the CA flag, have a name constraint for other hosts, or start a side branch. On the side
+branch every certificate looks right, but the root at its end is not trusted. One step higher, three
+certificates share a name, and one is right. So 13 chains lead to a root, and one of them passes.
+
+| Program | Predicted result |
+| --- | --- |
+| The starter returns the leaf and one certificate above it | wins no game: the list does not end at a trusted root |
+| The naive builder takes the first certificate that fits | wins no game: a wrong turn always comes first in the pile, as in exhibit 1 |
+| A random choice at both steps, starting at the leaf | wins 1 game in 15 |
+| The first certificate that fits, starting at the leaf and going back at a dead end, but no other checks | wins 1 game in 32 |
+| The first certificate that passes all checks, starting at the leaf, but never going back | wins 3 games in 16 |
+| The worked solution checks each certificate and goes back at a dead end | wins every game |
+| All checks, starting at the trusted root and working down | wins every game: in these piles this way has no dead end |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An
+exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+The result is about the small piles in this lab, not about a real browser or a real library.
+
+For the last game, the exported results also show what this lab's own two builders did with the same
+pile: `buildAndValidate` finds nothing without backtracking, and finds the good chain with it. The
+rules of the game are in `src/challenge/cross-signed-chain.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `chain-of-trust-python-kit.zip`, which plays the same game on your
+own computer. It needs Python 3.10 or newer and nothing else. It makes no real signatures: names and
+key ids stand in for them. Its source is in [`python/`](python/), with its own
+[README](python/README.md).
+
+The idea of going back at a dead end is from
+[RFC 4158](https://doi.org/10.17487/RFC4158), section 5.1. Its section 2.3 compares the two directions,
+from the leaf and from the trusted root. The rules for a valid chain are from
+[RFC 5280](https://doi.org/10.17487/RFC5280), section 6.1.
 
 ## Live Demo
 
@@ -155,12 +214,13 @@ failing check.
 ```bash
 npm install
 npm run dev        # serves on http://localhost:5173
-npm test           # 77 unit tests incl. 6 KATs
+npm test           # 14 kit tests (needs Python 3.10+), then 125 unit tests incl. 6 KATs
 npm run build      # typecheck + production build
-npm run test:a11y  # axe-core WCAG 2.1 A/AA gate, both themes (build first)
+npm run test:a11y  # all browser tests, incl. the axe-core WCAG 2.1 A/AA gate (build first)
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
-Requires Node 20+ (WebCrypto). No backend; keys are generated per session in memory and never
+Requires Node 22.12+ (WebCrypto). No backend; keys are generated per session in memory and never
 persisted.
 
 ## Related Demos
@@ -187,7 +247,8 @@ persisted.
 
 ## Build & Verify
 
-- **77 Vitest tests** (`npm test`), including **6 known-answer tests** in `src/pki/kat.test.ts`:
+- **125 Vitest tests** (`npm test`): 41 for the Challenge and 84 for the exhibits. The 84 include
+  **6 known-answer tests** in `src/pki/kat.test.ts`:
   2 SHA-256 KATs (FIPS 180-4) and 4 ECDSA P-256 verification KATs (RFC 6979 §A.2.5 vectors — two
   accept, two must-reject), all through the same WebCrypto the demo uses.
 - Behavioral tests pin the validator against **every stage of the trap ladder** (verdict, failing
@@ -203,6 +264,16 @@ persisted.
   trust-store matrix must change all four verdicts while the signature chips stay byte-identical;
   the DER dump must hold exactly as many bytes as its own header claims; and flipping one base64
   character of an imported chain must fail the signature check, not a policy check.
+- **14 tests for the Python kit**, which has its own separate Python version of the game.
+- **The Challenge runs in a browser test too** (`e2e/challenge.spec.ts`): the starter, the naive
+  builder and the worked solution play real games in the page, and broken programs must end as errors.
+- **79 deliberate mistakes** in the pile and the rules of the Challenge, applied one at a time. Each
+  one changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+- `python/fixtures/cross-signed-chain.json` holds one pile and 19 answers that the page and the kit
+  must judge in the same way. The certificates were made with Python `cryptography`, and `openssl verify`
+  gave 10 of the verdicts. The other 9 follow by hand from the rules about the list. None of it
+  comes from this lab's code.
 - Extending the lab? Read [docs/MAINTAINERS.md](docs/MAINTAINERS.md) — validator check order,
   stage-authoring rules, and why the fact/verdict split is non-negotiable.
 - **Accessibility is gated in CI**: `npm run test:a11y` scans the production build with

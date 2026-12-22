@@ -1,0 +1,543 @@
+{
+  "source": "One pile of 12 certificates made for this kit. RFC 5280 section 6.1 is the rule book for the verdicts.",
+  "computed_with": "Certificates and their fields: Python cryptography 50.0.1. Verdicts with a text in \"openssl\": OpenSSL 3.0.13 30 Jan 2024, openssl verify -purpose sslserver -verify_hostname -attime, with only the certificates of that list and only the trusted root as trust anchor. Verdicts with null there follow by hand from the rules of the game: ids from the pile, no id twice, leaf first, and each certificate signed by the next one.",
+  "today": "2026-06-15",
+  "host": "mail.campus.test",
+  "leaf": "cert-3239",
+  "trust_store": [
+    "cert-1b4b"
+  ],
+  "certificates": [
+    {
+      "id": "cert-25f1",
+      "subject": "Issuing CA 512",
+      "issuer": "Regional CA 641",
+      "key_id": "b3dcfcfe",
+      "issuer_key_id": "2446aa91",
+      "not_before": "2025-12-24",
+      "not_after": "2026-12-31",
+      "is_ca": true,
+      "name_constraint": "campus.test"
+    },
+    {
+      "id": "cert-1d7b",
+      "subject": "Issuing CA 512",
+      "issuer": "Regional CA 207",
+      "key_id": "b3dcfcfe",
+      "issuer_key_id": "c72f7333",
+      "not_before": "2025-06-01",
+      "not_after": "2026-05-30",
+      "is_ca": true,
+      "name_constraint": null
+    },
+    {
+      "id": "cert-b1c9",
+      "subject": "Root CA 118",
+      "issuer": "Root CA 118",
+      "key_id": "ecdce531",
+      "issuer_key_id": "ecdce531",
+      "not_before": "2025-09-09",
+      "not_after": "2027-06-16",
+      "is_ca": true,
+      "name_constraint": null
+    },
+    {
+      "id": "cert-1b4b",
+      "subject": "Root CA 330",
+      "issuer": "Root CA 330",
+      "key_id": "3d5a87fa",
+      "issuer_key_id": "3d5a87fa",
+      "not_before": "2025-07-01",
+      "not_after": "2027-07-01",
+      "is_ca": true,
+      "name_constraint": null
+    },
+    {
+      "id": "cert-78c5",
+      "subject": "Issuing CA 512",
+      "issuer": "Regional CA 207",
+      "key_id": "b3dcfcfe",
+      "issuer_key_id": "c72f7333",
+      "not_before": "2025-11-20",
+      "not_after": "2027-03-04",
+      "is_ca": true,
+      "name_constraint": "campus.test"
+    },
+    {
+      "id": "cert-351b",
+      "subject": "Regional CA 641",
+      "issuer": "Root CA 118",
+      "key_id": "2446aa91",
+      "issuer_key_id": "ecdce531",
+      "not_before": "2025-10-10",
+      "not_after": "2027-04-22",
+      "is_ca": true,
+      "name_constraint": null
+    },
+    {
+      "id": "cert-3239",
+      "subject": "mail.campus.test",
+      "issuer": "Issuing CA 512",
+      "key_id": "260525d8",
+      "issuer_key_id": "b3dcfcfe",
+      "not_before": "2026-05-02",
+      "not_after": "2026-09-20",
+      "is_ca": false,
+      "name_constraint": null
+    },
+    {
+      "id": "cert-f56a",
+      "subject": "Issuing CA 512",
+      "issuer": "Regional CA 207",
+      "key_id": "b3dcfcfe",
+      "issuer_key_id": "c72f7333",
+      "not_before": "2026-01-11",
+      "not_after": "2027-01-19",
+      "is_ca": false,
+      "name_constraint": null
+    },
+    {
+      "id": "cert-4022",
+      "subject": "Issuing CA 512",
+      "issuer": "Regional CA 207",
+      "key_id": "b3dcfcfe",
+      "issuer_key_id": "c72f7333",
+      "not_before": "2026-02-08",
+      "not_after": "2027-02-01",
+      "is_ca": true,
+      "name_constraint": "library.test"
+    },
+    {
+      "id": "cert-1584",
+      "subject": "Regional CA 207",
+      "issuer": "Root CA 118",
+      "key_id": "c72f7333",
+      "issuer_key_id": "ecdce531",
+      "not_before": "2026-03-03",
+      "not_after": "2027-05-17",
+      "is_ca": true,
+      "name_constraint": null
+    },
+    {
+      "id": "cert-5c74",
+      "subject": "Regional CA 207",
+      "issuer": "Root CA 330",
+      "key_id": "c72f7333",
+      "issuer_key_id": "3d5a87fa",
+      "not_before": "2025-05-05",
+      "not_after": "2026-06-10",
+      "is_ca": true,
+      "name_constraint": "campus.test"
+    },
+    {
+      "id": "cert-3dc3",
+      "subject": "Regional CA 207",
+      "issuer": "Root CA 330",
+      "key_id": "c72f7333",
+      "issuer_key_id": "3d5a87fa",
+      "not_before": "2025-08-15",
+      "not_after": "2027-06-30",
+      "is_ca": true,
+      "name_constraint": null
+    }
+  ],
+  "pem": {
+    "cert-25f1": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIB5zCCAY2gAwIBAgIIXnx7UpPp6ZkwCgYIKoZIzj0EAwIwNzEYMBYGA1UEAwwP",
+      "UmVnaW9uYWwgQ0EgNjQxMRswGQYDVQQKDBJDaGFpbiBvZiBUcnVzdCBMYWIwHhcN",
+      "MjUxMjI0MDAwMDAwWhcNMjYxMjMxMDAwMDAwWjA2MRcwFQYDVQQDDA5Jc3N1aW5n",
+      "IENBIDUxMjEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0C",
+      "AQYIKoZIzj0DAQcDQgAE5A3LKUqR3W8OGhZw3ucvWfit0t/bQ0YttL5P0UTmRQXg",
+      "zpxkQKvmgGjKNnZGfSsG1JFP1gK+Odu53Ly2UQKSnaOBgzCBgDAdBgNVHQ4EFgQU",
+      "s9z8/oQmMoMHNBkiqdXCHpBojqMwHwYDVR0jBBgwFoAUJEaqkbW3gRrfQPHGMKOc",
+      "bhC6yEYwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0eAQH/",
+      "BBMwEaAPMA2CC2NhbXB1cy50ZXN0MAoGCCqGSM49BAMCA0gAMEUCIQDujfIPBl1D",
+      "p/9VYUQFYl1bh/wd+i9lVVFyxXgjCDH4WgIgWr2SYNJdhYMbO5HBUVb+s58ZbRrq",
+      "Y3hWNbnIg8R+2jw=",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-1d7b": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIBxTCCAWygAwIBAgIIGRsUXMJC8+4wCgYIKoZIzj0EAwIwNzEYMBYGA1UEAwwP",
+      "UmVnaW9uYWwgQ0EgMjA3MRswGQYDVQQKDBJDaGFpbiBvZiBUcnVzdCBMYWIwHhcN",
+      "MjUwNjAxMDAwMDAwWhcNMjYwNTMwMDAwMDAwWjA2MRcwFQYDVQQDDA5Jc3N1aW5n",
+      "IENBIDUxMjEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0C",
+      "AQYIKoZIzj0DAQcDQgAE5A3LKUqR3W8OGhZw3ucvWfit0t/bQ0YttL5P0UTmRQXg",
+      "zpxkQKvmgGjKNnZGfSsG1JFP1gK+Odu53Ly2UQKSnaNjMGEwHQYDVR0OBBYEFLPc",
+      "/P6EJjKDBzQZIqnVwh6QaI6jMB8GA1UdIwQYMBaAFMcvczOt3wzx48mColaiiO0Z",
+      "7LQPMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMAoGCCqGSM49BAMC",
+      "A0cAMEQCIB4sGnQpz1gMal1/eSfGOK8rLLNeRqEdA339n6o1GaBOAiA/XYtZikub",
+      "KgViJ0ql1UpzfJ/bZlxsxcMH3GynCfBnUA==",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-b1c9": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIBvzCCAWWgAwIBAgIIZBr7mmasVSwwCgYIKoZIzj0EAwIwMzEUMBIGA1UEAwwL",
+      "Um9vdCBDQSAxMTgxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjAeFw0yNTA5",
+      "MDkwMDAwMDBaFw0yNzA2MTYwMDAwMDBaMDMxFDASBgNVBAMMC1Jvb3QgQ0EgMTE4",
+      "MRswGQYDVQQKDBJDaGFpbiBvZiBUcnVzdCBMYWIwWTATBgcqhkjOPQIBBggqhkjO",
+      "PQMBBwNCAATIkH0lWhI/fQUqvb2ddvYdjPVSve4smsfW4EswsewxLXQwwf64kEvI",
+      "NTliI/DVkVvm7QmQDVHuiiMDPTAK6h/Jo2MwYTAdBgNVHQ4EFgQU7NzlMdJGZvdv",
+      "qNzgDQwi/R9utKIwHwYDVR0jBBgwFoAU7NzlMdJGZvdvqNzgDQwi/R9utKIwDwYD",
+      "VR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwCgYIKoZIzj0EAwIDSAAwRQIg",
+      "I9KiJvpGQR8VjZzteWJj3ZUbkCEMKo2e6sOfY0og0TcCIQCLfYUIlLQjqx35g6gR",
+      "fAxV/xIK61mJX3/iA6ouW9z+Lw==",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-1b4b": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIBwDCCAWWgAwIBAgIIM1wsBR9z8J8wCgYIKoZIzj0EAwIwMzEUMBIGA1UEAwwL",
+      "Um9vdCBDQSAzMzAxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjAeFw0yNTA3",
+      "MDEwMDAwMDBaFw0yNzA3MDEwMDAwMDBaMDMxFDASBgNVBAMMC1Jvb3QgQ0EgMzMw",
+      "MRswGQYDVQQKDBJDaGFpbiBvZiBUcnVzdCBMYWIwWTATBgcqhkjOPQIBBggqhkjO",
+      "PQMBBwNCAAR0029bL6KLnytv1/+L5QZwz8iTt4xIjJGT+NNkxhThGWMIMrAjw6pK",
+      "u0GzA5hhRp6bCyeKzIVzE+WWmbRM6OG2o2MwYTAdBgNVHQ4EFgQUPVqH+sfaBP+l",
+      "g6wgzLyu8qjn5jgwHwYDVR0jBBgwFoAUPVqH+sfaBP+lg6wgzLyu8qjn5jgwDwYD",
+      "VR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwCgYIKoZIzj0EAwIDSQAwRgIh",
+      "AK/kxOaCN2cqfenXcTPgXPRR6/8jHUorNT9Pw9uKG+ZyAiEA/UpWsotmjQarD97Y",
+      "5kh5plpmjVraagDIpm+4Zj94SuE=",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-78c5": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIB5jCCAY2gAwIBAgIIYnXgOJl9g2YwCgYIKoZIzj0EAwIwNzEYMBYGA1UEAwwP",
+      "UmVnaW9uYWwgQ0EgMjA3MRswGQYDVQQKDBJDaGFpbiBvZiBUcnVzdCBMYWIwHhcN",
+      "MjUxMTIwMDAwMDAwWhcNMjcwMzA0MDAwMDAwWjA2MRcwFQYDVQQDDA5Jc3N1aW5n",
+      "IENBIDUxMjEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0C",
+      "AQYIKoZIzj0DAQcDQgAE5A3LKUqR3W8OGhZw3ucvWfit0t/bQ0YttL5P0UTmRQXg",
+      "zpxkQKvmgGjKNnZGfSsG1JFP1gK+Odu53Ly2UQKSnaOBgzCBgDAdBgNVHQ4EFgQU",
+      "s9z8/oQmMoMHNBkiqdXCHpBojqMwHwYDVR0jBBgwFoAUxy9zM63fDPHjyYKiVqKI",
+      "7RnstA8wDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0eAQH/",
+      "BBMwEaAPMA2CC2NhbXB1cy50ZXN0MAoGCCqGSM49BAMCA0cAMEQCIC0vVU+0mrqh",
+      "oYiPQ/mTR4U9kEiQR+S8AX8/woEc7MCfAiADbINO/cZluSYMXzYabNClrphikY8W",
+      "RmOjylpdNZLgQQ==",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-351b": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIBxDCCAWmgAwIBAgIIU7uSlMGMZRowCgYIKoZIzj0EAwIwMzEUMBIGA1UEAwwL",
+      "Um9vdCBDQSAxMTgxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjAeFw0yNTEw",
+      "MTAwMDAwMDBaFw0yNzA0MjIwMDAwMDBaMDcxGDAWBgNVBAMMD1JlZ2lvbmFsIENB",
+      "IDY0MTEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0CAQYI",
+      "KoZIzj0DAQcDQgAE07pbrTvwoc5Njn1z/JTMHfDVt+06r32lIrzLMg3+5WAH3zKh",
+      "p42DRgvyV5D8FkFXn7GWun4pQeNNhit+3H0ZiKNjMGEwHQYDVR0OBBYEFCRGqpG1",
+      "t4Ea30DxxjCjnG4QushGMB8GA1UdIwQYMBaAFOzc5THSRmb3b6jc4A0MIv0fbrSi",
+      "MA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMAoGCCqGSM49BAMCA0kA",
+      "MEYCIQD39guU0HZRZHoVe41NWYv1CEeQWIb6CGnt7Gkf78QhOwIhAOmGr1k8XTTc",
+      "7kbKLXC2aiZBtjnYjO43pvrAMeVu5arh",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-3239": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIB+DCCAZ6gAwIBAgIIanJQ5BxuVcUwCgYIKoZIzj0EAwIwNjEXMBUGA1UEAwwO",
+      "SXNzdWluZyBDQSA1MTIxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjAeFw0y",
+      "NjA1MDIwMDAwMDBaFw0yNjA5MjAwMDAwMDBaMDgxGTAXBgNVBAMMEG1haWwuY2Ft",
+      "cHVzLnRlc3QxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjBZMBMGByqGSM49",
+      "AgEGCCqGSM49AwEHA0IABL6OKsRSAC6yGzCPChpO+lRXXNcFtO7FubtR+wzNlpfz",
+      "ZgeaXpk/5SoLq5nxJ272RYcWBDwf4bZR05F7xjgUEmSjgZMwgZAwHQYDVR0OBBYE",
+      "FCYFJdjq2cpUH5t6sMgbYvmK7csmMB8GA1UdIwQYMBaAFLPc/P6EJjKDBzQZIqnV",
+      "wh6QaI6jMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMBsGA1UdEQQUMBKC",
+      "EG1haWwuY2FtcHVzLnRlc3QwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0E",
+      "AwIDSAAwRQIhAPBjWSk10NmyRWkieSGbk4GInIx+y8VV7Vqa2OF0x3vmAiBdnYGQ",
+      "hfcuUk9celmB41PL5MNXIHou+aIHm/9vdUcsSg==",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-f56a": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIBwzCCAWmgAwIBAgIIaYPp4hpl08MwCgYIKoZIzj0EAwIwNzEYMBYGA1UEAwwP",
+      "UmVnaW9uYWwgQ0EgMjA3MRswGQYDVQQKDBJDaGFpbiBvZiBUcnVzdCBMYWIwHhcN",
+      "MjYwMTExMDAwMDAwWhcNMjcwMTE5MDAwMDAwWjA2MRcwFQYDVQQDDA5Jc3N1aW5n",
+      "IENBIDUxMjEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0C",
+      "AQYIKoZIzj0DAQcDQgAE5A3LKUqR3W8OGhZw3ucvWfit0t/bQ0YttL5P0UTmRQXg",
+      "zpxkQKvmgGjKNnZGfSsG1JFP1gK+Odu53Ly2UQKSnaNgMF4wHQYDVR0OBBYEFLPc",
+      "/P6EJjKDBzQZIqnVwh6QaI6jMB8GA1UdIwQYMBaAFMcvczOt3wzx48mColaiiO0Z",
+      "7LQPMAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMAoGCCqGSM49BAMCA0gA",
+      "MEUCIEv1W7pmrOF6X3eBS8ROxB6YBhBeMLq2vXGjf0KE9s5KAiEA19CaQQnP5Ko/",
+      "pVSVjk8wiWzSrq8lFAvncvmD2IN3ztE=",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-4022": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIB6TCCAY6gAwIBAgIIMczLJFN/IfQwCgYIKoZIzj0EAwIwNzEYMBYGA1UEAwwP",
+      "UmVnaW9uYWwgQ0EgMjA3MRswGQYDVQQKDBJDaGFpbiBvZiBUcnVzdCBMYWIwHhcN",
+      "MjYwMjA4MDAwMDAwWhcNMjcwMjAxMDAwMDAwWjA2MRcwFQYDVQQDDA5Jc3N1aW5n",
+      "IENBIDUxMjEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0C",
+      "AQYIKoZIzj0DAQcDQgAE5A3LKUqR3W8OGhZw3ucvWfit0t/bQ0YttL5P0UTmRQXg",
+      "zpxkQKvmgGjKNnZGfSsG1JFP1gK+Odu53Ly2UQKSnaOBhDCBgTAdBgNVHQ4EFgQU",
+      "s9z8/oQmMoMHNBkiqdXCHpBojqMwHwYDVR0jBBgwFoAUxy9zM63fDPHjyYKiVqKI",
+      "7RnstA8wDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwHgYDVR0eAQH/",
+      "BBQwEqAQMA6CDGxpYnJhcnkudGVzdDAKBggqhkjOPQQDAgNJADBGAiEA3bZPfjdZ",
+      "358my9acqlcwizG2+yh9MAWvO8zi/zGzjAcCIQDl+gfzfDO4xjF6Y6gfDUQxw8W/",
+      "e5yTrl9ErgKefWAyUA==",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-1584": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIBxDCCAWmgAwIBAgIIXiv/RltAPwowCgYIKoZIzj0EAwIwMzEUMBIGA1UEAwwL",
+      "Um9vdCBDQSAxMTgxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjAeFw0yNjAz",
+      "MDMwMDAwMDBaFw0yNzA1MTcwMDAwMDBaMDcxGDAWBgNVBAMMD1JlZ2lvbmFsIENB",
+      "IDIwNzEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0CAQYI",
+      "KoZIzj0DAQcDQgAEzQlY9oCxRsF8/RsZuMCMx/tZkt8u7Yu2X/jtHOX2y3qfjKQO",
+      "FUH5DeYWtXJuousGYRzYuoez5H8C5TpDO9d856NjMGEwHQYDVR0OBBYEFMcvczOt",
+      "3wzx48mColaiiO0Z7LQPMB8GA1UdIwQYMBaAFOzc5THSRmb3b6jc4A0MIv0fbrSi",
+      "MA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMAoGCCqGSM49BAMCA0kA",
+      "MEYCIQDNlLv8t3riRkc9BbX2RbGtGyQpFt0qIjWEX8B5Gr1c5wIhAL3m4ReZMmd/",
+      "SmBunfGZzf+hXJenWMbSfOkZb3sXET2B",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-5c74": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIB5TCCAYqgAwIBAgIITAH+5uaRwRAwCgYIKoZIzj0EAwIwMzEUMBIGA1UEAwwL",
+      "Um9vdCBDQSAzMzAxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjAeFw0yNTA1",
+      "MDUwMDAwMDBaFw0yNjA2MTAwMDAwMDBaMDcxGDAWBgNVBAMMD1JlZ2lvbmFsIENB",
+      "IDIwNzEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0CAQYI",
+      "KoZIzj0DAQcDQgAEzQlY9oCxRsF8/RsZuMCMx/tZkt8u7Yu2X/jtHOX2y3qfjKQO",
+      "FUH5DeYWtXJuousGYRzYuoez5H8C5TpDO9d856OBgzCBgDAdBgNVHQ4EFgQUxy9z",
+      "M63fDPHjyYKiVqKI7RnstA8wHwYDVR0jBBgwFoAUPVqH+sfaBP+lg6wgzLyu8qjn",
+      "5jgwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0eAQH/BBMw",
+      "EaAPMA2CC2NhbXB1cy50ZXN0MAoGCCqGSM49BAMCA0kAMEYCIQDxHuw/XUpkT/kR",
+      "mfFrP+hTmimigZZb2ATgy2l4jZpuGQIhAJwdjUJbfWZn9QpPFgvXm2TT4tolVBXr",
+      "+rp605RLmonK",
+      "-----END CERTIFICATE-----"
+    ],
+    "cert-3dc3": [
+      "-----BEGIN CERTIFICATE-----",
+      "MIIBxDCCAWmgAwIBAgIIDY06gFAWMWEwCgYIKoZIzj0EAwIwMzEUMBIGA1UEAwwL",
+      "Um9vdCBDQSAzMzAxGzAZBgNVBAoMEkNoYWluIG9mIFRydXN0IExhYjAeFw0yNTA4",
+      "MTUwMDAwMDBaFw0yNzA2MzAwMDAwMDBaMDcxGDAWBgNVBAMMD1JlZ2lvbmFsIENB",
+      "IDIwNzEbMBkGA1UECgwSQ2hhaW4gb2YgVHJ1c3QgTGFiMFkwEwYHKoZIzj0CAQYI",
+      "KoZIzj0DAQcDQgAEzQlY9oCxRsF8/RsZuMCMx/tZkt8u7Yu2X/jtHOX2y3qfjKQO",
+      "FUH5DeYWtXJuousGYRzYuoez5H8C5TpDO9d856NjMGEwHQYDVR0OBBYEFMcvczOt",
+      "3wzx48mColaiiO0Z7LQPMB8GA1UdIwQYMBaAFD1ah/rH2gT/pYOsIMy8rvKo5+Y4",
+      "MA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgEGMAoGCCqGSM49BAMCA0kA",
+      "MEYCIQDjTHcAj42AnRwK3uUsxjlVCVuoQAqBqlfMzh1T3jXSfwIhAJQKXdSpyFDk",
+      "nq9JMhKMdl8uI4LUYQvvvvoc/zBNNLFy",
+      "-----END CERTIFICATE-----"
+    ]
+  },
+  "answers": [
+    {
+      "note": "the one good chain",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-3dc3",
+        "cert-1b4b"
+      ],
+      "accepted": true,
+      "first_problem": null,
+      "openssl": "OK"
+    },
+    {
+      "note": "the issuing CA certificate has expired",
+      "answer": [
+        "cert-3239",
+        "cert-1d7b",
+        "cert-3dc3",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "validity",
+      "openssl": "error 10 at depth 1: certificate has expired"
+    },
+    {
+      "note": "the issuing CA certificate has no CA flag",
+      "answer": [
+        "cert-3239",
+        "cert-f56a",
+        "cert-3dc3",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "basic-constraints",
+      "openssl": "error 79 at depth 1: invalid CA certificate"
+    },
+    {
+      "note": "the host is outside the name constraint",
+      "answer": [
+        "cert-3239",
+        "cert-4022",
+        "cert-3dc3",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "name-constraints",
+      "openssl": "error 47 at depth 0: permitted subtree violation"
+    },
+    {
+      "note": "the regional CA certificate has expired",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-5c74",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "validity",
+      "openssl": "error 10 at depth 2: certificate has expired"
+    },
+    {
+      "note": "cross-certificate of an untrusted root",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-1584",
+        "cert-b1c9"
+      ],
+      "accepted": false,
+      "first_problem": "trust-anchor",
+      "openssl": "error 19 at depth 3: self-signed certificate in certificate chain"
+    },
+    {
+      "note": "side branch, ends at an untrusted root",
+      "answer": [
+        "cert-3239",
+        "cert-25f1",
+        "cert-351b",
+        "cert-b1c9"
+      ],
+      "accepted": false,
+      "first_problem": "trust-anchor",
+      "openssl": "error 19 at depth 3: self-signed certificate in certificate chain"
+    },
+    {
+      "note": "no root at the end",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-3dc3"
+      ],
+      "accepted": false,
+      "first_problem": "trust-anchor",
+      "openssl": "error 20 at depth 2: unable to get local issuer certificate"
+    },
+    {
+      "note": "leaf alone",
+      "answer": [
+        "cert-3239"
+      ],
+      "accepted": false,
+      "first_problem": "trust-anchor",
+      "openssl": "error 20 at depth 0: unable to get local issuer certificate"
+    },
+    {
+      "note": "two problems: expired and an untrusted root",
+      "answer": [
+        "cert-3239",
+        "cert-1d7b",
+        "cert-1584",
+        "cert-b1c9"
+      ],
+      "accepted": false,
+      "first_problem": "trust-anchor",
+      "openssl": "error 19 at depth 3: self-signed certificate in certificate chain"
+    },
+    {
+      "note": "root missing its regional CA",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "signature",
+      "openssl": null
+    },
+    {
+      "note": "wrong order",
+      "answer": [
+        "cert-3239",
+        "cert-3dc3",
+        "cert-78c5",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "signature",
+      "openssl": null
+    },
+    {
+      "note": "leaf and root only",
+      "answer": [
+        "cert-3239",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "signature",
+      "openssl": null
+    },
+    {
+      "note": "wrong regional CA above a good issuing CA",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-351b",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "signature",
+      "openssl": null
+    },
+    {
+      "note": "root first",
+      "answer": [
+        "cert-1b4b",
+        "cert-3dc3",
+        "cert-78c5",
+        "cert-3239"
+      ],
+      "accepted": false,
+      "first_problem": "start",
+      "openssl": null
+    },
+    {
+      "note": "without the leaf",
+      "answer": [
+        "cert-78c5",
+        "cert-3dc3",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "start",
+      "openssl": null
+    },
+    {
+      "note": "the root twice",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-3dc3",
+        "cert-1b4b",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "repeat",
+      "openssl": null
+    },
+    {
+      "note": "the leaf twice",
+      "answer": [
+        "cert-3239",
+        "cert-3239",
+        "cert-78c5",
+        "cert-3dc3",
+        "cert-1b4b"
+      ],
+      "accepted": false,
+      "first_problem": "repeat",
+      "openssl": null
+    },
+    {
+      "note": "an id that is not in the pile",
+      "answer": [
+        "cert-3239",
+        "cert-78c5",
+        "cert-3dc3",
+        "cert-none"
+      ],
+      "accepted": false,
+      "first_problem": "unknown",
+      "openssl": null
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "recordedAt": "2026-12-22T03:06:56.994Z",
+  "testFile": "src/challenge/cross-signed-chain.test.ts",
+  "sourceSha256": "bb75c375c35f2357aecfb3d10258aa32c52e0d2f757fcb69883099e45306fcf4",
+  "baselineArtifactSha256": "58dc5e5d954a09fa171ca3c8af49e056949379d9804ce6fe720b17f90744a430",
+  "restoredArtifactSha256": "58dc5e5d954a09fa171ca3c8af49e056949379d9804ce6fe720b17f90744a430",
+  "mutations": [
+    {
+      "name": "an unknown id is not noticed",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "ccc6a40b2ec021cc043284ede00d9761e5cdb70f924ffdb311deda1e93ebc19a",
+      "failedTest": "every id must be in the pile"
+    },
+    {
+      "name": "a repeated certificate is allowed",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "454ef1ab9010e1957814ce912fc59024f7c2677500838f8a723e71586ef1fc23",
+      "failedTest": "no id may come twice, even where the validator would not object"
+    },
+    {
+      "name": "only a repeated leaf is noticed",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "5e9f8224de26583a5ea7c29688f64272cb8376b1e51a83accdb76955d482454b",
+      "failedTest": "no id may come twice, even where the validator would not object"
+    },
+    {
+      "name": "a list may start anywhere",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "c9ee436b186c7dc3a36533a005627ad24b24fc91c0dc874575577d8ad66e8973",
+      "failedTest": "the list must start with the leaf"
+    },
+    {
+      "name": "the leaf may stand anywhere in the list",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "2b2284f96369d0c0670bbd8d9c42ac3f875242b4c5e7d9f487d221a90b2f7298",
+      "failedTest": "gives the same verdict and the same first problem for every answer"
+    },
+    {
+      "name": "every chain that the validator looked at wins",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "7a77c7053f5ed2b102b495d76774a2204c0f5aeca21c40cd732ff2041b1c6986",
+      "failedTest": "gives the same verdict and the same first problem for every answer"
+    },
+    {
+      "name": "valid signatures are enough to win",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "8ea5fabe32f8cd19ad128c15ef49f709605cbccc771c1c7e1b9badf6dca76abb",
+      "failedTest": "gives the same verdict and the same first problem for every answer"
+    },
+    {
+      "name": "no chain ever wins",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "237f368b20720f9ad354213b5555c255adec2a268c24448d6579f97264c6784c",
+      "failedTest": "a chain that keeps every rule wins"
+    },
+    {
+      "name": "every root in the pile is trusted",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "83683cb52add0a3a570d24e1cbcdd3ee71f509c24694d6067a0b1821d08330aa",
+      "failedTest": "the list must end at the trusted root"
+    },
+    {
+      "name": "the validator uses the real clock instead of the day of the game",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "d3c91161050a97e933372fad2f56388bbf37b6bf545fec822d2647b3f579af31",
+      "failedTest": "gives the same verdict and the same first problem for every answer"
+    },
+    {
+      "name": "the validator is not told the host",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "b02c8a26bcaba272cad9d0055b515883885365e033c4fc0c30ea23651090a05d",
+      "failedTest": "the validator gets the host, the day, the purpose and the trust store of this game"
+    },
+    {
+      "name": "the validator is not told the purpose",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "182d6b9d44098f8af6da8b1bbe50b193bc6f11b34d17b6e589ef02fe147abe07",
+      "failedTest": "the validator gets the host, the day, the purpose and the trust store of this game"
+    },
+    {
+      "name": "the good certificate may come first",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "14d990b413b2ac821ada8837739c31ff953dc095bfe510983dd9ae5693b6dfd8",
+      "failedTest": "a wrong turn comes first, and the good certificate can be in every other place"
+    },
+    {
+      "name": "the naive builder can win",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "df13c80e514e717d584fd862a2352b7633868dd3b1d7e403c175614521de84c9",
+      "failedTest": "the naive way, always the first match, never wins"
+    },
+    {
+      "name": "the expired issuing CA is in date",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "c78f1b7125b55bc48d2a95ecc75d66b794801fe32b03b77bfaf3223f42476c0d",
+      "failedTest": "each wrong turn fails in the validator for its own reason only"
+    },
+    {
+      "name": "the certificate without the CA flag has one",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "66ca2a5d6fc65f275f3b9e72ef309e70aca7fcb050325b3877603f3c00977aa5",
+      "failedTest": "exactly one of the 13 chains to a root is accepted"
+    },
+    {
+      "name": "the wrong name constraint covers the host",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "ef9bcaf74fdbd47688faa1d967f659ae26e159dc21d93c7c0c11ea5e1b054261",
+      "failedTest": "a name constraint alone does not give the wrong turn away"
+    },
+    {
+      "name": "the side branch joins the good chain",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f872ddb50e171a2fff38a15db6010193303d4bdc521fc37201ac24bfbe5d1b8f",
+      "failedTest": "each wrong turn fails in the validator for its own reason only"
+    },
+    {
+      "name": "the side branch shows its problem at once",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "4c01e10e84a546ac2acc86ef871d29b7faedc8e3e80ea9decbb6558508000bd5",
+      "failedTest": "nothing on the side branch looks wrong before its last step"
+    },
+    {
+      "name": "the side branch ends at the trusted root",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "87d962cb0bfcc980aadd1fbca8041743bc8c993c540007b64abe94d3ac164012",
+      "failedTest": "exactly one of the 13 chains to a root is accepted"
+    },
+    {
+      "name": "the expired regional CA is in date",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "de65a93e37151b9ba7e858d699415bedd247f02262e4f03006dedcc885616b0e",
+      "failedTest": "the expired certificates ended 1 to 60 days ago"
+    },
+    {
+      "name": "the untrusted regional CA certificate leads to the trusted root",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "0bd531049ed046c1d9855eb0dcd98dca65e968c7864b81c4025e26c54b7d52b1",
+      "failedTest": "exactly one of the 13 chains to a root is accepted"
+    },
+    {
+      "name": "the wrong root is trusted",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "a13852d542dfe333171a08a93fd7cd0f8293340b4386fa71d2a522f5579232e5",
+      "failedTest": "each wrong turn fails in the validator for its own reason only"
+    },
+    {
+      "name": "a harmless constraint is always there",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "7cf38f1ac5589922bc0def9af7dd6004c1562d543317d9ee129208cddde0bd3c",
+      "failedTest": "a name constraint alone does not give the wrong turn away"
+    },
+    {
+      "name": "a harmless constraint is never there",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "a10e9c0c1bd082583ded9cc4b7ec2fb09723bd35360992ac24861eecf42c3a5d",
+      "failedTest": "a name constraint alone does not give the wrong turn away"
+    },
+    {
+      "name": "all names share one key pair",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "33c4a3fa6297e1570f2320014e6a01c1f5db8f538e08c0775ffbe3b26138a105",
+      "failedTest": "cross-signed certificates share one key, and different names never do"
+    },
+    {
+      "name": "every game uses the same keys",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "c28938c3a72b044d48915b7e2c8fd88be00f8f78378f57e0fdd2677acf8c2588",
+      "failedTest": "keys are new"
+    },
+    {
+      "name": "serial numbers can be negative",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "a845d86ddb98a23a7e29c9215dcca2b832b678c09dd70abf85a52fc6690ed337",
+      "failedTest": "serial numbers are positive and never repeat"
+    },
+    {
+      "name": "every certificate has the same serial number",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "95e7d7eaf232d9fc9d7545c3786c47761d95f5883d525897b08298ed2048e005",
+      "failedTest": "serial numbers are positive and never repeat"
+    },
+    {
+      "name": "the ids give the part of each certificate away",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "766610c196ec77b97b616fb272388ee286d3bc218410724e4e30dbe9300658a1",
+      "failedTest": "ids, names, hosts and dates are new"
+    },
+    {
+      "name": "the CA names are always the same",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "3f68f89ea42d1ace4da4db4685b4ddd8ec0842a658de2caba13da38347d1bc8b",
+      "failedTest": "ids, names, hosts and dates are new"
+    },
+    {
+      "name": "the host label is always the same",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "096833157e3458b4739aa5fd3034b0148f23c8336a5d707da4903bbd60ee855a",
+      "failedTest": "ids, names, hosts and dates are new"
+    },
+    {
+      "name": "the domain is always the same",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "43bc2136969aeff8a5fdbbd361fd0e05a2e7b6c3428539df4960f810f6920cfe",
+      "failedTest": "ids, names, hosts and dates are new"
+    },
+    {
+      "name": "certificates always start on the same day",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "0265ee2aafb336151374843d47748934c4c9f136bb00b62f82b7b739851837a6",
+      "failedTest": "ids, names, hosts and dates are new"
+    },
+    {
+      "name": "certificates always end on the same day",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "c56247acdfb45e9f171cc245d2a2e92644f0150919f625a29288972275512d1b",
+      "failedTest": "ids, names, hosts and dates are new"
+    },
+    {
+      "name": "an expired certificate can end today",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f9f4bf1efb0c949b43cfebb206230ab9f294db34911a4d5851597b061bf53c15",
+      "failedTest": "the expired certificates ended 1 to 60 days ago"
+    },
+    {
+      "name": "an expired certificate always ends on the same day",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "6751905220de43989987fee9e69f1e76023bb514c4879f740937dd8c7f994e5d",
+      "failedTest": "the expired certificates ended 1 to 60 days ago"
+    },
+    {
+      "name": "an expired certificate always lasts equally long",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f45f13e5d14c2be7aa291511f865b5243b12c60169980691a913563830bb88a3",
+      "failedTest": "the expired certificates ended 1 to 60 days ago"
+    },
+    {
+      "name": "two certificates or two CAs can get the same name",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "ac14017961833d18a7a353bfd787bd956292879a06aa609eb41d62e6290e2633",
+      "failedTest": "ids and CA names differ within a game, even when the random source repeats itself"
+    },
+    {
+      "name": "the pile is not shuffled",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "3254ebb1e3123a882f8734a990e21f0136c6a0bebba1d6aacd1a096b8fb71354",
+      "failedTest": "the order is new: the leaf and the trusted root move"
+    },
+    {
+      "name": "the check is made at midnight",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "be6d0cbf7ab02c8e14527869d107db44489d8bdcedf4d42d4e237997e5569a80",
+      "failedTest": "checks the chain at noon today, for the host in the leaf certificate"
+    },
+    {
+      "name": "the host is missing",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "862717a616b5feae18c40ee774a2d43cc6c495fe296768b3d99f9899f95fb07f",
+      "failedTest": "info() gives exactly the fields that the page names, and never says which chain is right"
+    },
+    {
+      "name": "info() names the wrong leaf",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "0cee5ecf29e6e72ade4bf4bcd9b7fa8d49f0c5f7e01838e0b7268f35749abfe7",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "info() shows the real day instead of the day of the game",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "7699316d102472bffaecbe620412409529cf04ae3aa26bd01bd4bb349e4f6fd1",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "info() trusts the wrong root",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "b587da361535064a127a49ad6b81d57227436636e6e0f2b04cb8d2d36f411ef9",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "info() says which part each certificate plays",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "ff383659d04e0202f941e8b3ca7f8a7ae7fb32e1402f25ea305fc26db2987ba7",
+      "failedTest": "info() gives exactly the fields that the page names, and never says which chain is right"
+    },
+    {
+      "name": "subject and issuer are the same",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "ae6bb34fa35b50fadbad0b16ca75afd34b35b31891e654e44fff441f77f78f2f",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "the key ids are swapped",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f53fb849a73c436d943489a3c5156fcf060b6b86a9138c1969e55b6940552c68",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "the subject is hidden",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "e063e5a019861d461363e6a3bb5912e21ed07624820a1095274171a6bbf1697b",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "the key of the subject shows the key of the issuer",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "ef7f853b9b4fbd20d88bb2e34ebd09b7b72985dd5f6bce73054105cfa6c0d93c",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "the start date shows the end date",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "98738f6950cfcc619917cdfb90cc4c4ea20259a004e4517883d866f1fb645b7f",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "the end date shows the start date",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "8c8e8bbe36b11958178d3fd18ced9aba0527bef06cb365f4ba7db75f0d7acc06",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "every certificate claims the CA flag",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "00e0359da3384d46706621086f5898712d8071d192d140b58a16ffb8ec45868b",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "a missing CA flag is read as a CA",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "c14d1c8359263d43eb485634febbabb84d3e2c5da317f807215f44afa388d1d7",
+      "failedTest": "describeCertificate reads a certificate that lacks the extensions"
+    },
+    {
+      "name": "the name constraint is hidden",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "6825d45c54dfd266bf8627b9eda2fdd401d075556abee5fb09fb5e4bf17c14b8",
+      "failedTest": "gives the same plain fields for every certificate"
+    },
+    {
+      "name": "a repeated id is named before an unknown id",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "112511044d1836e2621952d4502aff8385a14491b7e0a30034712ca674d031ff",
+      "failedTest": "when several rules are broken, the first one in the order of the rules is named"
+    },
+    {
+      "name": "a missing leaf is named before a repeated id",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "45cce7da83f3ba10bdda9739d3bc249f18c475b6d65adc2f80143f28131e9e2a",
+      "failedTest": "when several rules are broken, the first one in the order of the rules is named"
+    },
+    {
+      "name": "the reason for a signature problem names the wrong neighbour",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "67f92bf4550b1ac3bbaac96262e5d800b5e719bbad113fd52afc659392b00bc7",
+      "failedTest": "every certificate must be signed by the next one"
+    },
+    {
+      "name": "the reason for a date problem shows only the start",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "ad8662b9982b216c3c148fcb2fa6ecb0ceac35533fd250b95de88179740828b6",
+      "failedTest": "every certificate must be in date"
+    },
+    {
+      "name": "the reason for a CA problem names the last certificate",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "96b5741b4421b7578cbef3a54236d5f7e71f3d92d40e8f3404e45213a550ab22",
+      "failedTest": "every certificate above the leaf must have the CA flag"
+    },
+    {
+      "name": "the reason for a name problem names a harmless certificate",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f1e04becadf8438ddcb342c84b40cb50229e3552765cbbbc0ba883137d0eacfd",
+      "failedTest": "the host must be inside every name constraint"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "5b73bfb9481e96a4fdbbf7324cbd20ef1a15a1a8ee7fa9f3b569cea60df83132",
+      "failedTest": "info() takes no argument"
+    },
+    {
+      "name": "info() may be called more often",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f2a59161190707044cb22e8fb813634e3a64c0e8bf60ac5199998b20a80646e1",
+      "failedTest": "info() may be called 8 times"
+    },
+    {
+      "name": "the published limit of info() changes",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "dc2fa3fb7be3de0630f7da3c31e229fe9c19e00f770923d5039904064c9339b3",
+      "failedTest": "keeps the published numbers"
+    },
+    {
+      "name": "the published size of the pile changes",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f8acd381288a78e4fc328b4f4fb80a2ed5880149d58026dc5546b9e4a9219ac0",
+      "failedTest": "keeps the published numbers"
+    },
+    {
+      "name": "the published number of issuing certificates changes",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "8c72bad92cfff2c3940b214ec6f471219d7b442d728078042d722a3c2b965496",
+      "failedTest": "keeps the published numbers"
+    },
+    {
+      "name": "the published number of regional certificates changes",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "fcf08d898024214483197b1a6007f00db766391f32a88d36c52e2ad1c512a78a",
+      "failedTest": "keeps the published numbers"
+    },
+    {
+      "name": "items that are not text are accepted",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "6be79bd671c05ea9540c46b6b86ec73bd2f621d176e8d6f39d963cc840d0386f",
+      "failedTest": "the answer must be a list of ids"
+    },
+    {
+      "name": "one text is taken for a list",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "37a3e28729188ce1e4d7e3bb9fbd4d93151b8f642608ecf738a996843b902999",
+      "failedTest": "the answer must be a list of ids"
+    },
+    {
+      "name": "an empty list is accepted",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "9b2e2728f56dc8270bac67d96ef9d8c8f5bd72873fbd36f6fa9f136204de87da",
+      "failedTest": "the answer must be a list of ids"
+    },
+    {
+      "name": "a list may be too long",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "155e2fcf7c8800b71ed7df29523dd5b73f177a0ea6255873d79ff4191cb2038c",
+      "failedTest": "the answer must be a list of ids"
+    },
+    {
+      "name": "an id may be empty",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "9994789ce747b8dd73c088b67f35639311f92571dc28a18a158e3f442e4897e9",
+      "failedTest": "the answer must be a list of ids"
+    },
+    {
+      "name": "an id may be too long",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "92930a1768c98314af059629793ab4eb3cee6a57adae5d0020778aae93cfec52",
+      "failedTest": "the answer must be a list of ids"
+    },
+    {
+      "name": "characters are not counted as in Python",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "3d37db9ef87262613a88f279b3137fe290cc54b7a8d5a4d1e1da2209c7670642",
+      "failedTest": "the answer must be a list of ids"
+    },
+    {
+      "name": "the record swaps the two builders",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "890676b2c6623ecb31a582fab402248689a3791a6bcec89db974d162b441aadd",
+      "failedTest": "the lab’s naive builder fails and its backtracking builder finds the same chain"
+    },
+    {
+      "name": "the record hides the failed checks",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "f839055509f58e28a695c86c053bef891ee59c22dc900d49a3396462c6569a93",
+      "failedTest": "the record holds the answer, each rule, the validator’s checks and the lab’s two builders"
+    },
+    {
+      "name": "the record hides a repeated id",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "daeb1d26f95722f4fe5fd60d37c0f9928e5a5d997bea72088ca7362ea251c802",
+      "failedTest": "the record holds the answer, each rule, the validator’s checks and the lab’s two builders"
+    },
+    {
+      "name": "the record hides an unknown id",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "bb5199db734497c8e51ed5cd841c333211d22ce1b5c2b0db018f704a83ad9096",
+      "failedTest": "the record holds the answer, each rule, the validator’s checks and the lab’s two builders"
+    },
+    {
+      "name": "the record hides a list without the leaf",
+      "file": "src/challenge/cross-signed-chain.ts",
+      "artifactSha256": "85c91e836680d62d6f30988e8c0a775ebe193e7a4882f33cd4658d6afb023c31",
+      "failedTest": "the record holds the answer, each rule, the validator’s checks and the lab’s two builders"
+    }
+  ],
+  "allKilled": true
+}

@@ -206,7 +206,12 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // Both the anti-flash script in index.html's <head> and the shared header's
   // toggle use the key 'theme'; seeding it is the same route a returning
   // visitor takes.
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // The Challenge runs Python in a sandboxed frame that has no storage, so this
+  // acts on the page itself only.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   // ── Make the locked state observable ─────────────────────────────────────
   // The lab PKI is 19 real ECDSA keypairs and it lands in about 70ms — shorter
   // than an axe pass, shorter than a contrast walk, shorter than a reliable
@@ -813,4 +818,17 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: /Validate my chain/ }).click();
   await expect(page.locator('#byo .alarm')).toBeVisible();
   await scanAt('imported chain with no trust anchors');
+
+  // ── The Challenge — a finished run and a stopped run ─────────────────────
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge finished, every game won');
+
+  await page.locator('#student-code').fill('def build_input(oracle) -> list[str]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge stopped by an error');
 }
