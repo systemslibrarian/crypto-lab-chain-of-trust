@@ -33,6 +33,13 @@ async function boot(): Promise<void> {
     renderPuzzle(section('puzzle'), pki, inspector.show);
     renderTrust(section('truststore'), pki);
     renderByo(section('byo'), pki);
+
+    // A link to an exhibit from the strip (#mechanism ... #byo) that opened the page found
+    // the exhibit still hidden, so the browser could not go there. Go there now.
+    const target = location.hash.slice(1);
+    if (['mechanism', 'puzzle', 'truststore', 'inspector', 'byo'].includes(target)) {
+      document.getElementById(target)?.scrollIntoView({ block: 'start' });
+    }
   } catch (err) {
     loading.textContent = `Failed to generate the lab PKI: ${err instanceof Error ? err.message : String(err)}`;
   }
