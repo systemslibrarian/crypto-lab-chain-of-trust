@@ -8,12 +8,28 @@
     "note": "The X.509 certificate and CRL profile used to distinguish path construction from validation."
   },
   {
+    "label": "Adversarial testing of certificate validation",
+    "citation": "Chad Brubaker, Suman Jana, Baishakhi Ray, Sarfraz Khurshid, Vitaly Shmatikov. Using Frankencerts for Automated Adversarial Testing of Certificate Validation in SSL/TLS Implementations. IEEE Symposium on Security and Privacy, 2014, pp. 114-129.",
+    "doi": "10.1109/sp.2014.15",
+    "catalogId": "CL18461",
+    "checkedUtc": "2026-12-23",
+    "note": "Builds test certificates from mutated parts of real ones and finds TLS libraries that let a server’s version 1 certificate act as a certificate authority, accept CAs created by unauthorized issuers, or accept certificates not intended for server authentication: the authority and extended-key-usage checks that exhibit 2’s stages turn on."
+  },
+  {
     "citation": "P. Saint-Andre, R. Salz. Service Identity in TLS. RFC 9525, 2023.",
     "doi": "10.17487/RFC9525",
     "catalogId": null,
     "checkedUtc": "2026-12-21",
     "label": "Service identity",
     "note": "The service-name matching reference for the certificate identity checks."
+  },
+  {
+    "label": "Hostname verification flaws",
+    "citation": "Suphannee Sivakorn, George Argyros, Kexin Pei, Angelos D. Keromytis, Suman Jana. HVLearn: Automated Black-Box Analysis of Hostname Verification in SSL/TLS Implementations. IEEE Symposium on Security and Privacy, 2017, pp. 521-538.",
+    "doi": "10.1109/sp.2017.46",
+    "catalogId": "CL18421",
+    "checkedUtc": "2026-12-23",
+    "note": "Infers which hostnames each tested TLS library accepts for certificates whose common name follows a set pattern, and finds 8 violations of the RFC hostname rules, several of them open to man-in-the-middle attacks; exhibit 2’s hostname stage is this check, where the lab’s verifier reads only the SAN."
   },
   {
     "label": "Certificate path building",
@@ -24,7 +40,15 @@
     "note": "Informational guidance for the backtracking path builder and alternate-chain exhibit. Building a candidate path remains separate from validating it under RFC 5280."
   },
   {
-    "label": "EdDSA in the digital signature standard",
+    "label": "Cross-signing in the Web PKI",
+    "citation": "Jens Hiller, Johanna Amann, Oliver Hohlfeld. The Boon and Bane of Cross-Signing: Shedding Light on a Common Practice in Public Key Infrastructures. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1289-1306.",
+    "doi": "10.1145/3372297.3423345",
+    "catalogId": "ARX-2009.08772v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyzes more than seven years of cross-signing in the Web PKI: it let new CAs such as Let’s Encrypt bootstrap trust, and it can leave valid trust paths in place after a CA certificate is revoked; exhibit 1, exhibit 3 and the Challenge all build paths through a cross-signed issuing CA."
+  },
+  {
+    "label": "ECDSA in the digital signature standard",
     "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
     "doi": "10.6028/NIST.FIPS.186-5",
     "catalogId": "CL11487",

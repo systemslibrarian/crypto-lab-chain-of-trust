@@ -223,17 +223,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 Requires Node 22.12+ (WebCrypto). No backend; keys are generated per session in memory and never
 persisted.
 
-## Related Demos
-
-- [crypto-lab-tls-handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) — the
-  protocol these certificates arrive inside.
-- [crypto-lab-pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — PKI chains
-  with Certificate Transparency, the public-log answer to mis-issuance.
-- [crypto-lab-web-of-trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) — the
-  decentralized alternative to hierarchical trust.
-- [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — the
-  signature primitive itself, and how it fails.
-
 ## Curve status sources
 
 - [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md)
@@ -297,13 +286,29 @@ milliseconds.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Certificate path validation.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). The X.509 certificate and CRL profile used to distinguish path construction from validation.
+- **Adversarial testing of certificate validation.** Chad Brubaker, Suman Jana, Baishakhi Ray, Sarfraz Khurshid, Vitaly Shmatikov. Using Frankencerts for Automated Adversarial Testing of Certificate Validation in SSL/TLS Implementations. IEEE Symposium on Security and Privacy, 2014, pp. 114-129. [doi:10.1109/sp.2014.15](https://doi.org/10.1109/sp.2014.15). Builds test certificates from mutated parts of real ones and finds TLS libraries that let a server’s version 1 certificate act as a certificate authority, accept CAs created by unauthorized issuers, or accept certificates not intended for server authentication: the authority and extended-key-usage checks that exhibit 2’s stages turn on.
 - **Service identity.** P. Saint-Andre, R. Salz. Service Identity in TLS. RFC 9525, 2023. [doi:10.17487/RFC9525](https://doi.org/10.17487/RFC9525). The service-name matching reference for the certificate identity checks.
+- **Hostname verification flaws.** Suphannee Sivakorn, George Argyros, Kexin Pei, Angelos D. Keromytis, Suman Jana. HVLearn: Automated Black-Box Analysis of Hostname Verification in SSL/TLS Implementations. IEEE Symposium on Security and Privacy, 2017, pp. 521-538. [doi:10.1109/sp.2017.46](https://doi.org/10.1109/sp.2017.46). Infers which hostnames each tested TLS library accepts for certificates whose common name follows a set pattern, and finds 8 violations of the RFC hostname rules, several of them open to man-in-the-middle attacks; exhibit 2’s hostname stage is this check, where the lab’s verifier reads only the SAN.
 - **Certificate path building.** M. Cooper, Y. Dzambasow, P. Hesse, S. Joseph, R. Nicholas. Internet X.509 Public Key Infrastructure: Certification Path Building. RFC 4158, RFC Editor, 2005. [doi:10.17487/RFC4158](https://doi.org/10.17487/RFC4158). Informational guidance for the backtracking path builder and alternate-chain exhibit. Building a candidate path remains separate from validating it under RFC 5280.
-- **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Specifies ECDSA, used for the real certificate signatures checked here. A valid signature is one condition in certificate-path validation; RFC 5280 separately defines the certificate constraints and trust processing.
+- **Cross-signing in the Web PKI.** Jens Hiller, Johanna Amann, Oliver Hohlfeld. The Boon and Bane of Cross-Signing: Shedding Light on a Common Practice in Public Key Infrastructures. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1289-1306. [doi:10.1145/3372297.3423345](https://doi.org/10.1145/3372297.3423345). Analyzes more than seven years of cross-signing in the Web PKI: it let new CAs such as Let’s Encrypt bootstrap trust, and it can leave valid trust paths in place after a CA certificate is revoked; exhibit 1, exhibit 3 and the Challenge all build paths through a cross-signed issuing CA.
+- **ECDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Specifies ECDSA, used for the real certificate signatures checked here. A valid signature is one condition in certificate-path validation; RFC 5280 separately defines the certificate constraints and trust processing.
 - **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines the P-256 domain parameters used by the lab’s ephemeral WebCrypto certificate keys. Parameter identity is distinct from path-building rules and from the dated browser-policy discussion.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, the digest used by the lab’s ECDSA certificate signing and verification component. The certificate encoding, issuer authorization and path constraints remain separate requirements.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/)
+- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

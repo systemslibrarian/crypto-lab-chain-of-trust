@@ -123,6 +123,61 @@
       "checkedUtc": "2026-12-22T02:48:07.635003+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
+    },
+    {
+      "catalogId": "CL18461",
+      "doi": "10.1109/sp.2014.15",
+      "title": "Using Frankencerts for Automated Adversarial Testing of Certificate Validation in SSL/TLS Implementations",
+      "authors": [
+        "Chad Brubaker",
+        "Suman Jana",
+        "Baishakhi Ray",
+        "Sarfraz Khurshid",
+        "Vitaly Shmatikov"
+      ],
+      "year": 2014,
+      "venue": "IEEE Symposium on Security and Privacy",
+      "pages": "114-129",
+      "citation": "Chad Brubaker, Suman Jana, Baishakhi Ray, Sarfraz Khurshid, Vitaly Shmatikov. Using Frankencerts for Automated Adversarial Testing of Certificate Validation in SSL/TLS Implementations. IEEE Symposium on Security and Privacy, 2014, pp. 114-129.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2014.15",
+      "catalogIdentityStatus": "DOI, title and year matched the Master Catalog row, which lists no authors; first author Chad Brubaker taken from OpenAlex. The note was checked against the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL18421",
+      "doi": "10.1109/sp.2017.46",
+      "title": "HVLearn: Automated Black-Box Analysis of Hostname Verification in SSL/TLS Implementations",
+      "authors": [
+        "Suphannee Sivakorn",
+        "George Argyros",
+        "Kexin Pei",
+        "Angelos D. Keromytis",
+        "Suman Jana"
+      ],
+      "year": 2017,
+      "venue": "IEEE Symposium on Security and Privacy",
+      "pages": "521-538",
+      "citation": "Suphannee Sivakorn, George Argyros, Kexin Pei, Angelos D. Keromytis, Suman Jana. HVLearn: Automated Black-Box Analysis of Hostname Verification in SSL/TLS Implementations. IEEE Symposium on Security and Privacy, 2017, pp. 521-538.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2017.46",
+      "catalogIdentityStatus": "DOI, title and year matched the Master Catalog row, which lists no authors; first author Suphannee Sivakorn taken from OpenAlex. The note was checked against the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "ARX-2009.08772v1",
+      "doi": "10.1145/3372297.3423345",
+      "title": "The Boon and Bane of Cross-Signing: Shedding Light on a Common Practice in Public Key Infrastructures",
+      "authors": [
+        "Jens Hiller",
+        "Johanna Amann",
+        "Oliver Hohlfeld"
+      ],
+      "year": 2020,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1289-1306",
+      "citation": "Jens Hiller, Johanna Amann, Oliver Hohlfeld. The Boon and Bane of Cross-Signing: Shedding Light on a Common Practice in Public Key Infrastructures. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1289-1306.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3423345",
+      "catalogIdentityStatus": "Title, year and first author matched the Master Catalog row, which holds the arXiv preprint (10.48550/arxiv.2009.08772); the published CCS 2020 DOI is cited instead. The note was checked against the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "enrichmentScope": "Minimum-four current catalog work selections for secure key management, certificate verification and hash-based signatures. Normative standards selected for actual implementation components; historical construction readings identify their own layer. No new scientific acceptance credit.",

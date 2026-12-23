@@ -794,3 +794,8 @@ fieldset.trust-controls label {
 #further-reading ul { padding-left: 1.25rem; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos, .related-demos * { box-sizing: border-box; }
+.related-demos { width: calc(100% - 2rem); max-width: 1100px; margin: 0 auto 1.5rem; }
+.related-demos h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
