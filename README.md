@@ -214,7 +214,7 @@ failing check.
 ```bash
 npm install
 npm run dev        # serves on http://localhost:5173
-npm test           # 14 kit tests (needs Python 3.10+), then 125 unit tests incl. 6 KATs
+npm test           # 21 kit tests (needs Python 3.10+), then 125 unit tests incl. 6 KATs
 npm run build      # typecheck + production build
 npm run test:a11y  # all browser tests, incl. the axe-core WCAG 2.1 A/AA gate (build first)
 npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
@@ -253,7 +253,7 @@ persisted.
   trust-store matrix must change all four verdicts while the signature chips stay byte-identical;
   the DER dump must hold exactly as many bytes as its own header claims; and flipping one base64
   character of an imported chain must fail the signature check, not a policy check.
-- **14 tests for the Python kit**, which has its own separate Python version of the game.
+- **21 tests for the Python kit**, which has its own separate Python version of the game.
 - **The Challenge runs in a browser test too** (`e2e/challenge.spec.ts`): the starter, the naive
   builder and the worked solution play real games in the page, and broken programs must end as errors.
 - **79 deliberate mistakes** in the pile and the rules of the Challenge, applied one at a time. Each
