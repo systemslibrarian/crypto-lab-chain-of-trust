@@ -77,7 +77,7 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
     stageBox.replaceChildren();
 
     stageBox.append(
-      el('h3', {}, [`Stage ${stage.n}: ${stage.title}`]),
+      el('h3', { tabindex: '-1' }, [`Stage ${stage.n}: ${stage.title}`]),
       el('p', {}, [stage.brief]),
       el('ul', { class: 'context-list' }, [
         el('li', {}, [el('strong', {}, ['Connecting to host: ']), stage.host ?? '(none — no hostname check)']),
@@ -303,6 +303,21 @@ export function renderPuzzle(root: HTMLElement, pki: LabPki, inspect?: InspectFn
             el('p', {}, [el('strong', {}, ['Lesson: ']), stage.lesson]),
           ]),
         );
+        if (current < STAGES.length - 1) {
+          const nextBtn = el(
+            'button',
+            {
+              type: 'button',
+              onclick: () => {
+                current += 1;
+                resetStage();
+                stageBox.querySelector<HTMLElement>('h3')?.focus();
+              },
+            },
+            ['Next stage'],
+          );
+          gradeBox.append(el('div', { class: 'controls' }, [nextBtn]));
+        }
       }
       renderNav();
     }

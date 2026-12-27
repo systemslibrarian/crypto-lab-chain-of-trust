@@ -626,6 +626,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await openDisclosure(page.locator('.intro .scope-note'));
   await scanAt('honest-scope disclosure open');
 
+  await openDisclosure(page.locator('#chrome-p256 details'));
+  await scanAt('Chrome P-256 policy details open');
+
   // ── Panel 1 — the two builders ───────────────────────────────────────────
   // The naive run is the historical bug on display: it finds one valid chain,
   // validation refuses it on nameConstraints, and it never backtracks.

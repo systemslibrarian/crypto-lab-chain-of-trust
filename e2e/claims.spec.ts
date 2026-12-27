@@ -53,6 +53,31 @@ async function buildFullPath(page: Page): Promise<void> {
 
 const gradeBox = (page: Page) => page.locator('#puzzle [role="status"]').last();
 
+test('the Chrome policy card starts closed after its dated rule and keeps the rest of its text', async ({ page }) => {
+  await boot(page);
+  const card = page.locator('#chrome-p256');
+  const details = card.locator('details');
+  await expect(details).toHaveCount(1);
+  await expect(details).not.toHaveAttribute('open', /.*/);
+
+  // The date, the rule and its scope stay in view without a click.
+  await expect(card.getByText('12 December 2026')).toBeVisible();
+  const rule = card.locator('> p').filter({ hasText: '15 March 2027' });
+  await expect(rule).toBeVisible();
+  await expect(rule).toContainText('Locally trusted private PKIs are outside this change');
+
+  // The rest is one click away, with nothing dropped.
+  const leafKey = details.getByText('A P-256 leaf alone does not trigger this rule');
+  await expect(leafKey).toBeHidden();
+  await details.locator('> summary').click();
+  await expect(leafKey).toBeVisible();
+  await expect(details.getByRole('heading', { name: "Reading this lab's sample chain" })).toBeVisible();
+  await expect(details).toContainText('non-P-256 issuing CA');
+  await expect(details).toContainText('It cannot predict Q-Day');
+  await expect(details).toContainText('Merkle Tree Certificates');
+  await expect(details.getByRole('link')).toHaveCount(2);
+});
+
 test('keyboard focus follows the path from the first candidate to the ruling', async ({ page }) => {
   await boot(page);
   const bag = page.getByRole('list', { name: 'Certificates on offer' });
@@ -262,10 +287,12 @@ test('all ten stages: the intended path is graded correct, and every REJECT has 
   await boot(page);
   const stageBtns = page.locator('#puzzle .stage-list button');
   await expect(stageBtns).toHaveCount(10); // README: ten stages
+  const nextStage = page.getByRole('button', { name: 'Next stage' });
 
   for (const stage of STAGE_EXPECTATIONS) {
     const label = `stage ${stage.n}`;
     await stageBtns.nth(stage.n - 1).click();
+    await expect(nextStage, `${label}, not solved yet`).toHaveCount(0);
     if (!stage.addNone) await buildFullPath(page);
 
     if (stage.verdict === 'ACCEPT') {
@@ -301,6 +328,14 @@ test('all ten stages: the intended path is graded correct, and every REJECT has 
     await expect(page.locator('#puzzle .score-line'), label).toHaveText(
       `Solved ${stage.n} of 10 stages.`,
     );
+
+    // A solved stage offers the next one beside its lesson; the last stage has no next.
+    await expect(nextStage, label).toHaveCount(stage.n < 10 ? 1 : 0);
+    if (stage.n === 1) {
+      await nextStage.click();
+      await expect(stageBtns.nth(1)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('heading', { name: /^Stage 2: / })).toBeFocused();
+    }
   }
 
   // The score counter must equal the number of stages actually marked solved.
@@ -333,9 +368,10 @@ test('accepting a chain the validator rejects raises the alarm and names exactly
   expect(missed).toEqual(await failedChecks(box));
   expect(missed).toEqual(['basicConstraints (CA authority)', 'keyUsage (keyCertSign)']);
 
-  // A wrong ruling does not credit the stage.
+  // A wrong ruling does not credit the stage, and it does not offer the next one.
   await expect(page.locator('#puzzle .score-line')).toHaveText('Solved 0 of 10 stages.');
   await expect(page.locator('#puzzle .stage-list button.stage-solved')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Next stage' })).toHaveCount(0);
 });
 
 test('right verdict for the wrong reason is not a pass', async ({ page }) => {

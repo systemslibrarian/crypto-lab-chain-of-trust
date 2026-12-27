@@ -250,6 +250,8 @@
           and cross-certificates. Affected sites get a full-page certificate error.
           Locally trusted private PKIs are outside this change.
         </p>
+        <details class="scope-note">
+        <summary>CA key or leaf key, what to replace, and sources</summary>
         <p>
           <strong>CA key versus leaf key:</strong> a CA signs certificates for other keys.
           A leaf key belongs to the website. A P-256 leaf alone does not trigger this rule,
@@ -283,6 +285,7 @@
           Sources: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome's announcement</a>
           and <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program details</a>.
         </p>
+        </details>
       </section>
 
       <p id="loading" role="status" aria-live="polite">
