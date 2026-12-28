@@ -127,7 +127,7 @@ See the [Chrome Root Program details](https://groups.google.com/a/ccadb.org/g/pu
 ## Challenge: Build the One Good Chain in Python
 
 The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/#challenge) lets
-students write and run Python in the page. It has one exercise at beginner level: find the one chain
+students write and run Python in the page. It has one exercise at intermediate level: find the one chain
 through a cross-signed hierarchy that the validator accepts.
 
 - **What the program receives:** `oracle.info()` returns today's date, the host, the id of the leaf,

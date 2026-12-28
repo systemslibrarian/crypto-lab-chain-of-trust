@@ -74,7 +74,7 @@ export function mountChainOfTrustChallenge(panel: HTMLElement): StudentWorkspace
   return mountStudentWorkspace(panel, {
     exercises: [crossSignedChain],
     kind: 'Build',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Build the one chain of certificates that leads from the leaf to the trusted root and that this lab’s validator accepts.',
